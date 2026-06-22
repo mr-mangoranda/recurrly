@@ -1,9 +1,9 @@
 import { Redirect } from "expo-router";
 
 /**
- * Redirects the root route to the tabs navigation.
+ * Serves as the root route handler, forwarding to the tabs navigation.
  *
- * @returns A redirect component that navigates to the tabs layout.
+ * @returns A `Redirect` component to the tabs layout.
  */
 export default function Index() {
     return <Redirect href="/(tabs)" />;
