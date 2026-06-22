@@ -1,0 +1,73 @@
+# Recurrly Codebase Walkthrough
+
+This document provides a complete walkthrough of the **Recurrly** project directory and codebase.
+
+## Overview
+
+**Recurrly** is an Expo / React Native application that tracks subscriptions. It uses:
+- **Expo Router (v6)** for file-based routing.
+- **Nativewind v5 (with Tailwind CSS v4)** for styling.
+- **React 19** and **React Native 0.81.5**.
+
+## Project Structure
+
+Here is a breakdown of the key directories and files in the project:
+
+### 1. `app/` (Routing & Screens)
+This directory powers your app's navigation via Expo Router.
+
+- **`_layout.tsx`**: The Root Layout. It wraps the entire app in a basic `<Stack screenOptions={{ headerShown: false }}/>`.
+- **`onboarding.tsx`**: A standalone screen likely meant for first-time users.
+- **`(auth)/`**: A route group for authentication screens.
+  - `sign-in.tsx` and `sign-up.tsx`: Screens for logging in or creating an account.
+  - `_layout.tsx`: Layout wrapper specifically for the auth flow.
+- **`(tabs)/`**: A route group for the main authenticated experience, powered by a bottom tab navigator.
+  - `_layout.tsx`: Defines the custom bottom `<Tabs />`.
+  - `index.tsx`: The "Home" tab.
+  - `subscriptions.tsx`: The "Subscriptions" tab.
+  - `insight.tsx`: The "Insights" tab.
+  - `settings.tsx`: The "Settings" tab.
+- **`subscriptions/`**: Contains screens related to specific subscription actions.
+  - `[id].tsx`: A dynamic route for viewing or editing a specific subscription's details based on its ID.
+
+### 2. `constraint/` (Constants & Assets)
+This folder holds static data, themes, and asset references to keep the codebase clean and avoid hardcoded values in components.
+- **`data.ts`**: Contains arrays of static data. For example, it defines the `tabs` array which powers the rendering of the tab bar in `(tabs)/_layout.tsx`.
+- **`icons.ts`** & **`images.ts`**: Likely export references to your local assets or external SVGs/Icons.
+- **`theme.ts`**: Additional theme constants, possibly complementing the Tailwind configuration.
+
+### 3. `global.css` (Styling & Theming)
+Because you are using Nativewind v5 with Tailwind v4, this file is the core of your design system:
+- Defines CSS variables for custom colors (`--color-background`, `--color-primary`, `--color-accent`, etc.) inside `@theme`.
+- Creates a large suite of custom components using `@layer components` like `.tabs-icon`, `.auth-card`, `.home-balance-card`, etc., heavily utilizing `@apply`. This keeps the JSX clean and centralized!
+
+### 4. Configuration Files
+- **`package.json`**: Specifies the dependencies (Expo SDK 54, Expo Router, Nativewind, React Navigation suite).
+- **`app.json`**: Expo manifest specifying the app's name ("recurrly"), splash screen colors, Android adaptive icon, and experimental features (`typedRoutes`, `reactCompiler`).
+
+---
+
+> [!WARNING]
+> ## Immediate Issues Found
+> While analyzing `app/(tabs)/_layout.tsx`, I noticed a few syntax errors that will prevent the app from compiling:
+> 
+> 1. **Syntax error in `tabBarStyle`**:
+>    ```tsx
+>    tabBarStyle: {
+>        position: 'absolute' // <-- missing comma
+>        Math.max(insets.bottom,) // <-- invalid syntax for object key/value
+>    }
+>    ```
+> 2. **Missing `return` in `tabBarIcon`**:
+>    ```tsx
+>    tabBarIcon: ({ focused }) => {
+>        <TabIcon focused={focused} icon={tab.icon} />
+>    }
+>    ```
+>    It should either omit the curly braces or add a `return`.
+> 3. **Missing `TabIconProps` Type**: `TabIconProps` is used but never imported or defined in the file.
+
+---
+
+## Summary
+You have a solidly structured, modern React Native application. By utilizing NativeWind layers and file-based routing with Expo Router, the separation of concerns is quite clear! Let me know if you want me to fix the `_layout.tsx` syntax errors or jump into building a specific feature.
