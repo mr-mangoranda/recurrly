@@ -6,6 +6,11 @@ import { SafeAreaView as RNSafeAreaView } from "react-native-safe-area-context";
 
 const SafeAreaView = styled(RNSafeAreaView);
 
+/**
+ * Renders the main application landing screen with navigation links.
+ *
+ * Displays a welcome message and provides navigation to onboarding, authentication, and subscription screens.
+ */
 export default function App() {
   return (
     <SafeAreaView className="flex-1 bg-background p-5">
