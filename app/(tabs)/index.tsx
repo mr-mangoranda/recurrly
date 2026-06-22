@@ -6,6 +6,11 @@ import { SafeAreaView as RNSafeAreaView } from "react-native-safe-area-context";
 
 const SafeAreaView = styled(RNSafeAreaView);
 
+/**
+ * The main home screen of the application.
+ *
+ * Displays a welcome message and navigation links to key application flows.
+ */
 export default function App() {
   return (
     <SafeAreaView className="flex-1 bg-background p-5">
